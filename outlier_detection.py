@@ -9,3 +9,11 @@ def detect_outliers_iqr(data):
     lower = q1 - 1.5 * iqr
     upper = q3 + 1.5 * iqr
     return [x for x in clean if x < lower or x > upper]
+
+
+def detect_outliers_iqr_buggy(data):
+    mean = np.mean(data)
+    std = np.std(data)
+    lower = mean - 1.5 * std
+    upper = mean + 1.5 * std
+    return [x for x in data if x < lower or x > upper]
